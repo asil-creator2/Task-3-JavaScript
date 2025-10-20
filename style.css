@@ -1,0 +1,142 @@
+/* Full-viewport centered container */
+html, body {
+	height: 100%;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: "Segoe UI", Tahoma, Arial, "Noto Naskh Arabic", "Noto Sans", sans-serif;
+		background: linear-gradient(180deg,#f3f6fb 0%, #dfeaf6 100%);
+		color: #0f172a;
+}
+
+/* Use body as the 100vh flex container so document.write output centers */
+body {
+	min-height: 100vh;
+	display: flex;
+	align-items: center; /* vertical center */
+	justify-content: center; /* horizontal center */
+	padding: 56px 0; /* give hero breathing room */
+}
+
+/* hero wrapper so the card sits in a wide center area */
+.hero {
+	width: min(1100px, 92%);
+	margin: 0 auto;
+	text-align: center;
+}
+
+.main-title { margin: 8px 0 4px; font-size: 1.45rem; color:#234161; }
+.subtitle { margin: 0 0 18px; font-size: 0.95rem; color:#6b7d8e; }
+
+/* Card that wraps the generated headings */
+.result-card {
+	width: 100%;
+	background: #ffffff;
+	border-radius: 10px;
+	box-shadow: 0 14px 30px rgba(18, 38, 63, 0.08);
+	padding: 22px;
+	text-align: center;
+	direction: rtl; /* support Arabic text layout */
+	max-width: 760px;
+	margin: 0 auto;
+}
+
+.result-card h2 {
+	margin: 8px 0;
+	font-size: 1.05rem;
+	font-weight: 600;
+	color: #0b2545;
+}
+
+.result-card h2:nth-child(5) { /* Average */
+	font-size: 1.1rem;
+	color: #0b3b6f;
+}
+
+.result-card h2:last-of-type { /* Rate */
+	margin-top: 14px;
+	font-size: 1.35rem;
+}
+
+/* Rate background variants */
+.rate-pill {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		padding: 12px 16px;
+		border-radius: 8px;
+		color: #fff;
+		font-weight: 700;
+		text-align: center;
+		gap: 6px;
+		flex-direction: column; /* stack label above value */
+}
+
+.rate-good { background: linear-gradient(180deg,#2ecc71,#27ae60); }
+.rate-medium { background: linear-gradient(180deg,#f1c40f,#f39c12); color: #14213d; }
+.rate-bad { background: linear-gradient(180deg,#e74c3c,#c0392b); }
+
+/* white variant used for ممتاز so the bar looks white in the screenshot */
+.rate-white {
+	background: #ffffff;
+	color: #1f73b6; /* blue text */
+	box-shadow: none;
+}
+
+/* Top small info boxes grid */
+.info-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 12px;
+	margin-bottom: 14px;
+}
+.info-box {
+	background: #f6f8fa;
+	padding: 12px 10px;
+	border-radius: 8px;
+	text-align: center;
+}
+.info-box .label { font-size: 0.8rem; color:#7b8a99; }
+.info-box .value { margin-top:6px; font-weight:800; color:#203646; }
+
+/* Blue full-width bars for average and (secondary) rate label area */
+.avg-bar {
+	background: linear-gradient(180deg,#2b9fe8,#1f7fcf);
+	color: #fff;
+	padding: 14px 12px;
+	border-radius: 8px;
+	font-weight: 800;
+	margin: 10px 0 8px;
+}
+.rate-bar {
+		padding: 12px;
+		border-radius: 8px;
+		margin-top: 8px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-direction: column; /* stack label above value */
+		margin: 10px 0 8px;
+        max-width: 740px;
+}
+
+.rate-bar .rate-label { font-size: 0.95rem; margin: 0; opacity: 0.95; }
+.rate-bar .rate-value { margin: 0; font-weight: 900; font-size: 1.15rem; line-height: 1; }
+
+.rate-note {
+	margin-top: 8px;
+	font-size: 0.9rem;
+	opacity: 0.95;
+	color: rgba(255,255,255,0.95);
+}
+
+/* Small responsive tweak */
+@media (max-width: 420px) {
+	.result-card {
+		padding: 20px;
+	}
+	.result-card h2 { font-size: 1rem; }
+}
+
